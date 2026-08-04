@@ -1,0 +1,102 @@
+﻿{% load i18n %}
+
+{% if widget.attrs.accept == 'image/*' and widget.is_initial %}
+<div class="mb-4">
+    <a href="{{ widget.value.url }}" target="_blank">
+        <img src="{{ widget.value.url }}" alt="图片预览" class="block rounded-lg max-w-xs shadow-sm border" />
+    </a>
+</div>
+{% endif %}
+
+<div class="artwork-upload-area" x-data="{dragging: false, fileName: '{% if widget.value %}{{ widget.value.url }}{% else %}选择文件上传{% endif %}'}" x-on:dragover.prevent="dragging=true" x-on:dragleave.prevent="dragging=false" x-on:drop.prevent="dragging=false; $refs.fileInput.files=$event.dataTransfer.files; fileName=$event.dataTransfer.files[0]?.name || ''" x-bind:class="{'drag-active': dragging}">
+
+    <label for="{{ widget.attrs.id }}" class="upload-label">
+
+        <div class="upload-icon">
+            <span class="material-symbols-outlined" style="font-size:48px;color:#9CA3AF;">cloud_upload</span>
+        </div>
+
+        <div class="upload-text">
+            <p style="margin:0;font-size:14px;color:#374151;font-weight:500;">拖拽文件到此处或点击上传</p>
+            <p style="margin:4px 0 0;font-size:12px;color:#9CA3AF;">JPG / PNG / GIF</p>
+        </div>
+
+        <div x-show="fileName && fileName !== ''" x-text="fileName" style="margin-top:8px;font-size:13px;color:#6B7280;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+
+        <div class="hidden-file-input">
+            <input type="{{ widget.type }}" name="{{ widget.name }}" x-ref="fileInput" x-on:change="fileName=$refs.fileInput.files[0]?.name || ''" {% include "django/forms/widgets/attrs.html" %} />
+        </div>
+
+    </label>
+
+    {% if widget.is_initial %}
+    <div class="upload-actions">
+        {% if not widget.required %}
+        <label class="upload-clear">
+            <input type="checkbox"{% if widget.class %} class="{{ widget.class }}"{% endif %} name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}" />
+            <span>{{ widget.clear_checkbox_label }}</span>
+        </label>
+        {% endif %}
+        <a href="{{ widget.value.url }}" target="_blank" class="upload-preview-link">
+            <span class="material-symbols-outlined" style="font-size:18px;">open_in_new</span>
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+<style>
+.artwork-upload-area {
+    border: 2px dashed #D1D5DB;
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    background: #FAFBFC;
+    transition: all 0.2s ease;
+    max-width: 480px;
+    position: relative;
+}
+.artwork-upload-area:hover,
+.artwork-upload-area.drag-active {
+    border-color: #4A90D9;
+    background: #EBF2FB;
+}
+.artwork-upload-area .upload-label {
+    cursor: pointer;
+    display: block;
+}
+.artwork-upload-area .upload-icon {
+    margin-bottom: 12px;
+}
+.artwork-upload-area .hidden-file-input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+.artwork-upload-area .upload-actions {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 13px;
+    color: #6B7280;
+}
+.artwork-upload-area .upload-clear {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+.artwork-upload-area .upload-preview-link {
+    display: flex;
+    align-items: center;
+    color: #4A90D9;
+    text-decoration: none;
+}
+.artwork-upload-area .upload-preview-link:hover {
+    color: #357ABD;
+}
+</style>

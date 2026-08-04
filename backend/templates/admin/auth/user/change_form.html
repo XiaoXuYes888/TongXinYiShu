@@ -1,0 +1,14 @@
+﻿{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block object-tools-items %}
+{{ block.super }}
+{% if reset_password_url %}
+<li>
+    <a href="{{ reset_password_url }}" class="reset-password-btn" style="margin-left:8px;">
+        <span class="material-symbols-outlined" style="font-size:16px;">lock_reset</span>
+        重置密码
+    </a>
+</li>
+{% endif %}
+{% endblock %}

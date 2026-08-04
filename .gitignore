@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+venv/
+venv*/
+.venv/
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+local_settings.py
+
+# Node
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# 备份/临时文件
+*.bak
+*.bak_*
+_backup_*/
+*.bak.*
+_tmp_*
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,31 @@
+﻿{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="{% static 'admin/img/favicon.svg' %}" />
+<style>
+  body,
+  input,
+  select,
+  textarea,
+  button,
+  label,
+  h1, h2, h3, h4, h5, h6,
+  p, span, div,
+  a, th, td, li {
+    font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+  /* Never override icon fonts */
+  .material-symbols-outlined,
+  .material-icons {
+    font-family: "Material Symbols Outlined", "Material Icons" !important;
+  }
+</style>
+{% endblock %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | 童心艺术殿{% endblock %}

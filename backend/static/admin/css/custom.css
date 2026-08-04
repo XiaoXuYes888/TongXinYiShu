@@ -1,0 +1,616 @@
+﻿/* ============================================
+   童心艺术殿 - Admin Theme
+   Clean, white, minimalist design
+   ============================================ */
+
+/* --- Base Overrides --- */
+:root {
+  --admin-primary: #4A90D9;
+  --admin-primary-light: #EBF2FB;
+  --admin-primary-hover: #357ABD;
+  --admin-bg: #FFFFFF;
+  --admin-sidebar-bg: #FAFBFC;
+  --admin-border: #E8ECF0;
+  --admin-text: #2C3E50;
+  --admin-text-light: #7F8C9B;
+  --admin-success: #27AE60;
+  --admin-warning: #F39C12;
+  --admin-danger: #E74C3C;
+  --admin-radius: 8px;
+}
+
+/* --- Global Layout --- */
+body {
+  background: var(--admin-bg) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif !important;
+  color: var(--admin-text) !important;
+}
+
+/* --- Sidebar --- */
+#header,
+header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
+}
+
+/* Sidebar navigation */
+aside,
+nav.sidebar,
+[class*="sidebar"] {
+  background: #FAFBFC !important;
+  border-right: 1px solid var(--admin-border) !important;
+}
+
+/* Sidebar menu items */
+aside a,
+nav.sidebar a,
+[class*="sidebar"] a {
+  color: var(--admin-text) !important;
+  border-radius: var(--admin-radius) !important;
+  transition: all 0.15s ease !important;
+  font-size: 14px !important;
+}
+
+aside a:hover,
+nav.sidebar a:hover,
+[class*="sidebar"] a:hover {
+  background: var(--admin-primary-light) !important;
+  color: var(--admin-primary) !important;
+}
+
+/* Active sidebar item */
+aside a.active,
+nav.sidebar a.active,
+[class*="sidebar"] a[class*="active"],
+[class*="sidebar"] li[class*="active"] > a {
+  background: var(--admin-primary-light) !important;
+  color: var(--admin-primary) !important;
+  font-weight: 500 !important;
+}
+
+/* --- Header / Branding --- */
+#branding,
+[class*="header-brand"],
+.brand {
+  background: transparent !important;
+}
+
+#branding h1,
+[class*="brand"] h1,
+.site-header h1 {
+  color: var(--admin-text) !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* --- Content Area --- */
+#content,
+[class*="content-main"],
+main {
+  background: #FFFFFF !important;
+  padding: 24px !important;
+}
+
+/* --- Breadcrumbs --- */
+.breadcrumbs,
+[class*="breadcrumb"] {
+  background: transparent !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+  padding: 12px 20px !important;
+  font-size: 13px !important;
+  color: var(--admin-text-light) !important;
+}
+
+.breadcrumbs a {
+  color: var(--admin-primary) !important;
+}
+
+/* --- Module / Cards --- */
+.module,
+[class*="module"] {
+  background: #FFFFFF !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.module h2,
+[class*="module"] h2,
+.module caption,
+[class*="module"] caption {
+  background: #FAFBFC !important;
+  color: var(--admin-text) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+  padding: 14px 20px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px;
+}
+
+/* --- Tables --- */
+table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+
+table thead th {
+  background: #FAFBFC !important;
+  color: var(--admin-text-light) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 12px 16px !important;
+  border-bottom: 2px solid var(--admin-border) !important;
+  white-space: nowrap;
+}
+
+table tbody td,
+table tbody th {
+  padding: 12px 16px !important;
+  border-bottom: 1px solid #F0F2F5 !important;
+  font-size: 14px !important;
+  color: var(--admin-text) !important;
+  vertical-align: middle !important;
+}
+
+table tbody tr:hover {
+  background: #F8FAFC !important;
+}
+
+table tbody tr:nth-child(even) {
+  background: #FCFCFD !important;
+}
+
+table tbody tr:nth-child(even):hover {
+  background: #F8FAFC !important;
+}
+
+/* --- Action Bar (top of changelist) --- */
+#changelist .toolbar,
+[class*="toolbar"],
+[class*="actions"] {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+  padding: 12px 20px !important;
+}
+
+/* --- Buttons --- */
+input[type="submit"],
+button,
+.btn,
+[class*="button"] {
+  background: var(--admin-primary) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 8px 20px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+input[type="submit"]:hover,
+button:hover,
+.btn:hover,
+[class*="button"]:hover {
+  background: var(--admin-primary-hover) !important;
+  box-shadow: 0 2px 6px rgba(74,144,217,0.25) !important;
+}
+
+/* Default/secondary button */
+input[type="submit"][class*="default"],
+button[class*="default"] {
+  background: var(--admin-primary) !important;
+}
+
+/* Delete button stays red */
+input[type="submit"][class*="delete"],
+button[class*="delete"],
+a[class*="delete"] {
+  background: var(--admin-danger) !important;
+}
+
+input[type="submit"][class*="delete"]:hover,
+button[class*="delete"]:hover {
+  background: #C0392B !important;
+}
+
+/* --- Forms --- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+select,
+textarea {
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 6px !important;
+  padding: 8px 14px !important;
+  font-size: 14px !important;
+  color: var(--admin-text) !important;
+  background: #FFFFFF !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--admin-primary) !important;
+  box-shadow: 0 0 0 3px rgba(74,144,217,0.12) !important;
+  outline: none !important;
+}
+
+/* --- Labels --- */
+label,
+.aligned label {
+  color: var(--admin-text) !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+/* --- Pagination --- */
+.paginator,
+[class*="pagination"] {
+  padding: 16px 20px !important;
+  font-size: 13px !important;
+}
+
+.paginator a,
+.paginator .this-page {
+  border-radius: 6px !important;
+  padding: 4px 12px !important;
+  margin: 0 2px !important;
+}
+
+.paginator a {
+  color: var(--admin-primary) !important;
+  border: 1px solid var(--admin-border) !important;
+  background: #FFFFFF !important;
+}
+
+.paginator a:hover {
+  background: var(--admin-primary-light) !important;
+  border-color: var(--admin-primary) !important;
+}
+
+.paginator .this-page {
+  background: var(--admin-primary) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--admin-primary) !important;
+}
+
+/* --- Filters (sidebar) --- */
+#changelist-filter,
+[class*="filter"] {
+  background: #FFFFFF !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius) !important;
+}
+
+#changelist-filter h2,
+#changelist-filter h3 {
+  background: #FAFBFC !important;
+  color: var(--admin-text) !important;
+  font-size: 13px !important;
+  padding: 10px 16px !important;
+}
+
+#changelist-filter li a {
+  color: var(--admin-text) !important;
+  padding: 6px 16px !important;
+  border-radius: 4px !important;
+}
+
+#changelist-filter li a:hover,
+#changelist-filter li.selected a {
+  background: var(--admin-primary-light) !important;
+  color: var(--admin-primary) !important;
+}
+
+/* --- Messages / Alerts --- */
+.messagelist li {
+  border-radius: var(--admin-radius) !important;
+  padding: 12px 20px !important;
+  font-size: 14px !important;
+  border: none !important;
+}
+
+.messagelist .success {
+  background: #E8F8EF !important;
+  color: #1D7A45 !important;
+}
+
+.messagelist .warning {
+  background: #FEF5E7 !important;
+  color: #B7791F !important;
+}
+
+.messagelist .error {
+  background: #FDEDEC !important;
+  color: #C0392B !important;
+}
+
+.messagelist .info {
+  background: var(--admin-primary-light) !important;
+  color: var(--admin-primary-hover) !important;
+}
+
+/* --- Login Page --- */
+#login-page,
+.login {
+  background: #F5F7FA !important;
+}
+
+#login-page .module,
+.login .module {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06) !important;
+}
+
+#login-page h1,
+.login h1 {
+  color: var(--admin-text) !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+}
+
+/* --- Dashboard Index --- */
+#content-main .module table td {
+  padding: 10px 20px !important;
+}
+
+#content-main .module table td a {
+  color: var(--admin-primary) !important;
+  font-weight: 500 !important;
+}
+
+#content-main .module table td a:hover {
+  text-decoration: underline !important;
+}
+
+/* --- Unfold-specific Overrides --- */
+
+/* Unfold sidebar header */
+[class*="sidebar-header"],
+[class*="logo-area"] {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+  padding: 16px !important;
+}
+
+/* Unfold cards/panels */
+[class*="card"],
+[class*="panel"] {
+  background: #FFFFFF !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
+}
+
+/* Unfold badges/labels */
+[class*="badge"],
+[class*="tag"],
+[class*="label"] {
+  border-radius: 20px !important;
+  font-size: 12px !important;
+  padding: 3px 10px !important;
+  font-weight: 500 !important;
+}
+
+/* Unfold primary color overrides (white theme) */
+.bg-primary-50 { background: var(--admin-primary-light) !important; }
+.bg-primary-100 { background: #D6E6F9 !important; }
+.bg-primary-500 { background: var(--admin-primary) !important; }
+.bg-primary-600 { background: var(--admin-primary-hover) !important; }
+.bg-primary-700 { background: #2D6BA5 !important; }
+
+.text-primary-500 { color: var(--admin-primary) !important; }
+.text-primary-600 { color: var(--admin-primary-hover) !important; }
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F7FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0D5DD;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B0B8C4;
+}
+
+/* --- Unfold layout overrides --- */
+
+/* Make the content area have breathing room */
+[class*="container"] {
+  max-width: 100% !important;
+}
+
+/* Clean up fieldset borders */
+fieldset {
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius) !important;
+  padding: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+fieldset legend {
+  color: var(--admin-text) !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  padding: 0 8px !important;
+}
+
+/* --- Status labels in unfold --- */
+span[class*="success"],
+.tag-success {
+  background: #E8F8EF !important;
+  color: #1D7A45 !important;
+}
+
+span[class*="warning"],
+.tag-warning {
+  background: #FEF5E7 !important;
+  color: #B7791F !important;
+}
+
+span[class*="danger"],
+.tag-danger {
+  background: #FDEDEC !important;
+  color: #C0392B !important;
+}
+
+span[class*="info"],
+.tag-info {
+  background: var(--admin-primary-light) !important;
+  color: var(--admin-primary) !important;
+}
+
+span[class*="secondary"],
+.tag-secondary {
+  background: #F0F2F5 !important;
+  color: #6B7280 !important;
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width: 768px) {
+  #content {
+    padding: 16px !important;
+  }
+  
+  fieldset {
+    padding: 14px !important;
+  }
+}
+
+/* --- Reset Password Button (User change page) --- */
+.reset-password-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 8px rgba(102,126,234,0.25) !important;
+}
+.reset-password-btn:hover {
+    opacity: 0.9 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(102,126,234,0.35) !important;
+}
+/* ============================================
+   站点配置表单优化（2026-08-04）
+   - 增大字段间距，避免挨在一起
+   - 颜色选择器外观
+   - 图片字段预览尺寸
+   ============================================ */
+
+/* 站点配置：表单字段之间增加垂直间距 */
+form .flex-col > .flex,
+form [class*="field"] + [class*="field"] {
+  margin-top: 4px;
+}
+
+/* fieldset 分组之间拉开间距 */
+form fieldset,
+form [class*="module"] {
+  margin-bottom: 28px !important;
+}
+
+/* fieldset 标题（分组名）更醒目 */
+form fieldset legend,
+.fieldset legend,
+[class*="form-group"] > h2 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 4px !important;
+}
+
+/* fieldset 描述文字（我们在 admin 里设置的 description） */
+.form-row p.help,
+.field-description,
+[class*="description"] {
+  color: #6B7280 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  margin: 4px 0 18px 0 !important;
+  padding: 8px 12px !important;
+  background: #F8FAFC !important;
+  border-left: 3px solid #C7D2E0 !important;
+  border-radius: 0 4px 4px 0 !important;
+}
+
+/* 颜色选择器：让 type=color 的输入框更大、更好看 */
+input[type="color"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 64px !important;
+  height: 40px !important;
+  padding: 2px !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  cursor: pointer !important;
+  flex: none !important;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 2px !important;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none !important;
+  border-radius: 4px !important;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: none !important;
+  border-radius: 4px !important;
+}
+
+/* 图片字段：上传后的预览图尺寸 */
+.admin-image-field-with-preview img,
+.clearable-file-input img,
+.file-preview img,
+img[src*="/media/siteconfig/"] {
+  max-height: 120px !important;
+  max-width: 240px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--admin-border) !important;
+  margin-top: 8px !important;
+  display: block !important;
+}
+
+/* 图片字段容器整体留白 */
+.form-row:has(input[type="file"]),
+.field-row:has(input[type="file"]) {
+  padding-bottom: 8px !important;
+}
